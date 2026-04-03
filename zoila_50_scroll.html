@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>50 Años · Zoila</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Alex+Brush&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --rose:#e8547a;--fuchsia:#c2185b;--blush:#f8bbd9;
+  --soft:#fdf0f4;--cream:#fffaf8;--gold:#b8965a;
+  --gold-light:#e8d5a3;--dark:#3b1a2a;--text:#5a3a4a;
+  --sage:#7a9e7e;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cormorant Garamond',serif;
+  background:var(--cream);
+  color:var(--text);
+  max-width:480px;
+  margin:0 auto;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* ══ MUSIC BAR ══ */
+.music-bar{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:480px;z-index:100;
+  background:rgba(255,250,248,0.96);
+  backdrop-filter:blur(12px);
+  border-top:1px solid rgba(232,84,122,0.2);
+  padding:10px 20px;
+  display:flex;align-items:center;gap:12px;
+}
+.music-info{flex:1}
+.music-song{font-family:'Playfair Display',serif;font-size:.88rem;color:var(--dark)}
+.music-artist{font-size:.72rem;font-style:italic;color:var(--rose)}
+.music-prog{height:3px;background:rgba(232,84,122,.2);border-radius:2px;margin-top:4px}
+.music-prog-fill{height:100%;background:linear-gradient(to right,var(--fuchsia),var(--rose));
+  border-radius:2px;width:0%;transition:width .5s}
+.play-circle{width:40px;height:40px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--fuchsia),var(--rose));
+  border:none;color:#fff;font-size:1rem;cursor:pointer;
+  box-shadow:0 3px 12px rgba(194,24,91,.3);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .3s}
+.play-circle:hover{transform:scale(1.1)}
+.music-note-anim{font-size:1.4rem;animation:bounce 1.5s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* ══ SECTION WRAPPER ══ */
+.section{padding:0;position:relative}
+
+/* ══ FLORAL DECORATIONS ══ */
+.floral-top,.floral-bottom{width:100%;display:block;line-height:0}
+.floral-top img,.floral-bottom img{width:100%;display:block}
+
+/* ══ HERO ══ */
+.hero{
+  background:linear-gradient(180deg,#fff5f8 0%,#fce4ec 60%,#fff5f8 100%);
+  text-align:center;padding:0 20px 40px;
+  position:relative;overflow:hidden;
+}
+.hero-arch{
+  width:85%;margin:0 auto;
+  border:2px solid rgba(184,150,90,.3);
+  border-radius:50% 50% 0 0 / 30% 30% 0 0;
+  padding:30px 20px 0;
+  position:relative;margin-top:20px;
+  background:linear-gradient(180deg,rgba(255,255,255,.6),transparent);
+}
+.hero-flowers-top{
+  position:absolute;top:-30px;left:-20px;right:-20px;
+  font-size:3rem;text-align:center;
+  display:flex;justify-content:center;gap:4px;
+}
+.mis-text{
+  font-family:'Great Vibes',cursive;
+  font-size:2.2rem;color:var(--sage);
+  line-height:1;margin-bottom:-8px;
+}
+.cincuenta-hero{
+  font-family:'Playfair Display',serif;
+  font-size:5rem;font-weight:700;line-height:1;
+  background:linear-gradient(135deg,var(--gold) 20%,var(--gold-light) 50%,var(--gold) 80%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 2px 4px rgba(184,150,90,.3));
+}
+.anos-text{
+  font-family:'Great Vibes',cursive;
+  font-size:2.2rem;color:var(--sage);
+  line-height:1;margin-top:-10px;
+}
+.hero-photo{
+  width:75%;max-width:260px;
+  aspect-ratio:3/4;
+  border-radius:50% 50% 48% 48%;
+  overflow:hidden;margin:20px auto 0;
+  border:3px solid rgba(184,150,90,.35);
+  box-shadow:0 8px 30px rgba(194,24,91,.15);
+  background:linear-gradient(135deg,#fce4ec,#f8bbd9);
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.photo-placeholder-hero{text-align:center;padding:20px}
+.photo-placeholder-hero .emoji{font-size:4rem}
+.photo-placeholder-hero p{font-size:.8rem;font-style:italic;color:var(--fuchsia);margin-top:8px}
+
+.crown-icon{font-size:2.5rem;margin:16px 0 4px;display:block}
+
+.nombre-hero{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(3.5rem,16vw,5.5rem);
+  color:var(--fuchsia);
+  line-height:1;
+  text-shadow:0 3px 14px rgba(194,24,91,.2);
+}
+
+.hero-quote{
+  font-size:.9rem;font-style:italic;
+  color:var(--text);line-height:1.6;
+  max-width:300px;margin:16px auto;
+  opacity:.75;
+}
+
+/* ══ DIVIDER ══ */
+.divider{
+  display:flex;align-items:center;justify-content:center;
+  gap:10px;padding:6px 24px;
+}
+.divider hr{flex:1;border:none;border-top:1px solid rgba(184,150,90,.35)}
+.divider span{font-size:1.1rem}
+
+/* ══ PLAYER SECTION ══ */
+.player-section{
+  padding:28px 24px;text-align:center;
+  background:linear-gradient(180deg,#fff5f8,#fdf0f4);
+}
+.player-label{
+  font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:12px;
+}
+.player-visual{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin:10px 0;
+}
+.player-line{flex:1;height:2px;background:linear-gradient(to right,transparent,rgba(184,150,90,.4),transparent)}
+.player-controls{
+  display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0;
+}
+.pc-btn{background:none;border:1px solid rgba(184,150,90,.4);
+  color:var(--gold);width:34px;height:34px;border-radius:50%;
+  font-size:.9rem;cursor:pointer;transition:all .3s;
+  display:flex;align-items:center;justify-content:center;}
+.pc-btn:hover{background:var(--gold);color:#fff}
+.pc-main{background:linear-gradient(135deg,var(--fuchsia),var(--rose));
+  color:#fff;width:50px;height:50px;font-size:1.2rem;
+  box-shadow:0 4px 16px rgba(194,24,91,.3)}
+.pc-main:hover{transform:scale(1.1)}
+.song-name{font-family:'Playfair Display',serif;font-size:1rem;color:var(--dark)}
+.song-artist{font-size:.82rem;font-style:italic;color:var(--rose)}
+
+/* ══ PADRES SECTION ══ */
+.padres-section{
+  padding:28px 24px;text-align:center;
+  background:#fffaf8;
+}
+.sec-label{
+  font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--rose);margin-bottom:6px;
+}
+.sec-title-script{
+  font-family:'Great Vibes',cursive;
+  font-size:2.4rem;color:var(--fuchsia);line-height:1;
+  margin-bottom:14px;
+}
+.padres-text{
+  font-size:.92rem;font-style:italic;color:var(--text);
+  line-height:1.7;margin-bottom:4px;
+}
+.padre-nombre{
+  font-family:'Great Vibes',cursive;
+  font-size:1.8rem;color:var(--dark);line-height:1.1;
+}
+
+/* ══ CALENDAR ══ */
+.calendar-section{
+  padding:24px;text-align:center;
+  background:linear-gradient(180deg,#fdf0f4,#fff5f8);
+}
+.cal-mes{
+  font-family:'Great Vibes',cursive;
+  font-size:2rem;color:var(--fuchsia);margin-bottom:10px;
+}
+.cal-grid{
+  display:grid;grid-template-columns:repeat(7,1fr);
+  gap:4px;max-width:280px;margin:0 auto;
+}
+.cal-day-header{
+  font-size:.6rem;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--rose);font-weight:600;padding:4px 0;text-align:center;
+}
+.cal-day{
+  font-size:.82rem;color:var(--text);padding:5px 2px;
+  text-align:center;border-radius:6px;
+}
+.cal-day.empty{opacity:0}
+.cal-day.event{
+  background:linear-gradient(135deg,var(--fuchsia),var(--rose));
+  color:#fff;font-weight:700;border-radius:50%;
+  box-shadow:0 3px 10px rgba(194,24,91,.35);
+}
+
+/* ══ COUNTDOWN ══ */
+.countdown-section{
+  padding:28px 24px;text-align:center;
+  background:#fffaf8;
+}
+.cd-faltan{
+  font-family:'Great Vibes',cursive;
+  font-size:2rem;color:var(--fuchsia);margin-bottom:16px;
+}
+.cd-grid{display:flex;justify-content:center;gap:10px}
+.cd-block{
+  background:linear-gradient(135deg,rgba(232,84,122,.08),rgba(194,24,91,.05));
+  border:1px solid rgba(184,150,90,.3);
+  border-radius:14px;padding:14px 12px;min-width:62px;
+}
+.cd-num{
+  font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;
+  color:var(--fuchsia);display:block;line-height:1;
+}
+.cd-unit{
+  font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--text);display:block;margin-top:3px;
+}
+
+/* ══ EVENT DETAIL CARD ══ */
+.event-card{
+  margin:0 20px 20px;
+  background:rgba(255,255,255,.9);
+  border:1.5px solid rgba(184,150,90,.25);
+  border-radius:20px;padding:20px;
+  box-shadow:0 4px 20px rgba(194,24,91,.08);
+  text-align:center;
+}
+.event-icon{font-size:2rem;margin-bottom:6px;display:block}
+.event-time{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;font-weight:700;color:var(--fuchsia);
+}
+.event-place{
+  font-family:'Great Vibes',cursive;
+  font-size:1.5rem;color:var(--dark);margin:2px 0;
+}
+.event-address{
+  font-size:.82rem;font-style:italic;color:var(--text);
+  text-transform:uppercase;letter-spacing:.08em;
+}
+.event-btn{
+  display:inline-block;margin-top:12px;
+  background:linear-gradient(135deg,var(--sage),#5a8a60);
+  color:#fff;text-decoration:none;
+  font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;
+  padding:9px 22px;border-radius:50px;
+  box-shadow:0 3px 12px rgba(122,158,126,.35);
+  transition:all .3s;border:none;cursor:pointer;
+}
+.event-btn:hover{transform:scale(1.05)}
+
+/* ══ MAP ══ */
+.map-section{padding:0 20px 28px}
+.map-frame{border-radius:16px;overflow:hidden;
+  border:2px solid rgba(184,150,90,.2);
+  box-shadow:0 4px 20px rgba(194,24,91,.1)}
+.map-frame iframe{width:100%;height:200px;display:block;border:none}
+
+/* ══ ITINERARY ══ */
+.itinerary-section{
+  padding:28px 24px;
+  background:linear-gradient(180deg,#fff5f8,#fdf0f4);
+}
+.timeline{position:relative;padding-left:20px;margin-top:16px}
+.timeline::before{
+  content:'';position:absolute;left:14px;top:0;bottom:0;
+  width:1.5px;background:linear-gradient(to bottom,var(--rose),transparent);
+}
+.tl-item{
+  display:flex;align-items:flex-start;gap:16px;
+  padding:0 0 22px;position:relative;
+}
+.tl-dot{
+  width:28px;height:28px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--fuchsia),var(--rose));
+  display:flex;align-items:center;justify-content:center;
+  font-size:.9rem;margin-left:-20px;
+  box-shadow:0 3px 10px rgba(194,24,91,.3);z-index:1;
+}
+.tl-content{flex:1;padding-top:2px}
+.tl-time{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--rose)}
+.tl-title{font-family:'Playfair Display',serif;font-size:1rem;color:var(--dark);margin:1px 0}
+.tl-sub{font-size:.82rem;font-style:italic;color:var(--text)}
+
+/* ══ PHOTO GALLERY ══ */
+.gallery-section{padding:28px 20px}
+.gallery-col{display:flex;flex-direction:column;gap:10px}
+.gallery-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gphoto{border-radius:14px;overflow:hidden;
+  background:linear-gradient(135deg,#fce4ec,#f8bbd9);
+  box-shadow:0 3px 14px rgba(194,24,91,.1);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;}
+.gphoto.tall{aspect-ratio:3/4}
+.gphoto.wide{aspect-ratio:16/9;grid-column:1/-1}
+.gphoto.sq{aspect-ratio:1}
+.gphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.gph-placeholder{text-align:center;padding:16px;width:100%}
+.gph-placeholder .e{font-size:2.2rem}
+.gph-placeholder p{font-size:.72rem;font-style:italic;color:var(--fuchsia);margin-top:4px}
+
+/* ══ DRESSCODE ══ */
+.dresscode-section{
+  padding:28px 24px;text-align:center;
+  background:linear-gradient(180deg,#fff5f8,#fdf0f4);
+}
+.dc-icons{font-size:2.5rem;margin:12px 0}
+.swatches-row{display:flex;justify-content:center;gap:12px;margin:14px 0}
+.sw{width:38px;height:38px;border-radius:50%;
+  border:2.5px solid rgba(255,255,255,.9);
+  box-shadow:0 3px 12px rgba(0,0,0,.15)}
+.dc-note{
+  font-size:.88rem;font-style:italic;color:var(--text);
+  max-width:260px;margin:0 auto;line-height:1.6;
+}
+
+/* ══ REGALOS ══ */
+.regalos-section{
+  padding:28px 24px;text-align:center;
+  background:#fffaf8;
+}
+.regalo-box{
+  background:linear-gradient(135deg,rgba(184,150,90,.08),rgba(232,84,122,.05));
+  border:1px dashed rgba(184,150,90,.4);
+  border-radius:16px;padding:18px;margin-top:14px;
+  font-size:.88rem;font-style:italic;color:var(--text);line-height:1.7;
+}
+.regalo-bank{
+  margin-top:12px;
+  font-family:'Playfair Display',serif;
+  font-size:.9rem;color:var(--dark);line-height:1.6;
+}
+
+/* ══ RSVP ══ */
+.rsvp-section{
+  padding:28px 24px;text-align:center;
+  background:linear-gradient(180deg,#fdf0f4,#fff5f8);
+}
+.rsvp-confirm-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--fuchsia),var(--rose));
+  color:#fff;border:none;font-family:'Playfair Display',serif;
+  font-size:1rem;font-weight:700;
+  padding:14px 30px;border-radius:50px;
+  box-shadow:0 6px 20px rgba(194,24,91,.3);
+  cursor:pointer;transition:all .3s;margin:16px 0;
+}
+.rsvp-confirm-btn:hover{transform:scale(1.05)}
+.rsvp-form{
+  display:none;margin-top:16px;text-align:left;
+  background:rgba(255,255,255,.9);border-radius:18px;padding:22px;
+  border:1px solid rgba(232,84,122,.15);
+}
+.rsvp-form.open{display:block;animation:fadeUp .5s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.7rem;letter-spacing:.18em;
+  text-transform:uppercase;font-style:italic;color:var(--fuchsia);margin-bottom:5px}
+.field input,.field select{
+  width:100%;padding:11px 14px;
+  border:1.5px solid rgba(232,84,122,.22);border-radius:10px;
+  font-family:'Cormorant Garamond',serif;font-size:1rem;
+  color:var(--dark);background:rgba(255,255,255,.8);outline:none;
+  transition:border .3s;
+}
+.field input:focus,.field select:focus{border-color:var(--fuchsia)}
+.submit-btn{
+  width:100%;background:linear-gradient(135deg,var(--fuchsia),var(--rose));
+  color:#fff;border:none;font-family:'Playfair Display',serif;
+  font-size:1rem;font-weight:700;padding:13px;border-radius:50px;
+  cursor:pointer;box-shadow:0 4px 16px rgba(194,24,91,.3);
+  transition:all .3s;margin-top:4px;
+}
+.submit-btn:hover{transform:scale(1.03)}
+.rsvp-success{display:none;text-align:center;padding:20px}
+.rsvp-success .big{font-size:3rem;margin-bottom:8px}
+.rsvp-success h3{font-family:'Great Vibes',cursive;font-size:2.2rem;color:var(--fuchsia)}
+.rsvp-success p{font-style:italic;color:var(--text);margin-top:6px}
+
+/* ══ CIERRE ══ */
+.cierre-section{
+  padding:36px 24px 100px;text-align:center;
+  background:linear-gradient(180deg,#fff5f8,#fce4ec);
+}
+.cierre-msg{
+  font-size:.92rem;font-style:italic;
+  color:var(--text);line-height:1.8;max-width:300px;margin:0 auto 20px;
+}
+.cierre-nombre{
+  font-family:'Great Vibes',cursive;
+  font-size:4rem;color:var(--rose);
+  text-shadow:0 2px 12px rgba(232,84,122,.2);
+}
+.te-esperamos{
+  font-family:'Great Vibes',cursive;
+  font-size:2.5rem;color:var(--fuchsia);
+  margin:10px 0 20px;
+}
+.cierre-photo{
+  width:80%;max-width:260px;
+  aspect-ratio:1;border-radius:50%;
+  overflow:hidden;margin:0 auto;
+  border:3px solid rgba(184,150,90,.3);
+  background:linear-gradient(135deg,#fce4ec,#f8bbd9);
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ══ FLORAL BORDER HELPERS ══ */
+.floral-band{
+  width:100%;padding:10px 0;text-align:center;
+  font-size:1.8rem;letter-spacing:6px;
+  background:linear-gradient(180deg,transparent,rgba(248,187,217,.15),transparent);
+}
+
+/* ══ PINK BG SECTIONS ══ */
+.bg-pink{background:linear-gradient(180deg,#fdf0f4,#fff5f8)}
+.bg-white{background:#fffaf8}
+</style>
+</head>
+<body>
+
+<!-- ══ MUSIC BAR (fixed bottom) ══ -->
+<div class="music-bar">
+  <div class="music-note-anim">🎵</div>
+  <div class="music-info">
+    <div class="music-song">Tu canción favorita</div>
+    <div class="music-artist">♪ Música especial para Zoila</div>
+    <div class="music-prog"><div class="music-prog-fill" id="mfill"></div></div>
+  </div>
+  <button class="play-circle" id="playBtn" onclick="toggleMusic()">▶</button>
+  <audio id="audio" loop>
+    <!-- 🎵 REEMPLAZA CON TU MP3: <source src="URL_DE_TU_MP3.mp3" type="audio/mpeg"> -->
+  </audio>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="section hero">
+  <div style="font-size:2.5rem;padding-top:16px;letter-spacing:4px">🌸🌺🌷🌸🌺</div>
+
+  <div class="hero-arch">
+    <div class="hero-flowers-top">🌸🌺🌷</div>
+    <div class="mis-text">Mis</div>
+    <div class="cincuenta-hero">50</div>
+    <div class="anos-text">Años</div>
+
+    <div class="hero-photo">
+      <div class="photo-placeholder-hero">
+        <div class="emoji">🌸</div>
+        <p>Agrega aquí<br>la foto de Zoila</p>
+      </div>
+    </div>
+  </div>
+
+  <span class="crown-icon">👑</span>
+  <div class="nombre-hero">Zoila</div>
+
+  <p class="hero-quote">
+    "Hay momentos invaluables que se guardan con el corazón para siempre.
+    Por esa razón, con alegría quiero compartir contigo esta celebración tan especial."
+  </p>
+
+  <div style="font-size:2rem;letter-spacing:4px;margin-top:8px">🌺🌸🌷🌺🌸</div>
+</section>
+
+<!-- ══ PLAYER ══ -->
+<section class="section player-section">
+  <div class="player-label">🎵 Dale play a nuestra canción</div>
+  <div class="song-name">Tu canción favorita</div>
+  <div class="song-artist">♪ Una melodía llena de amor</div>
+  <div class="player-visual">
+    <div class="player-line"></div>
+    <span style="font-size:1.5rem">🎶</span>
+    <div class="player-line"></div>
+  </div>
+  <div class="player-controls">
+    <button class="pc-btn">⏮</button>
+    <button class="pc-btn pc-main" onclick="toggleMusic()">▶</button>
+    <button class="pc-btn">⏭</button>
+  </div>
+  <p style="font-size:.78rem;font-style:italic;color:rgba(90,45,69,.5);margin-top:8px">
+    🎵 Reemplaza con tu MP3 favorito
+  </p>
+</section>
+
+<div class="floral-band">🌸 🌺 🌷 🌼 🌸</div>
+
+<!-- ══ PADRES / FAMILIA ══ -->
+<section class="section padres-section">
+  <div class="sec-label">Con todo mi amor</div>
+  <div class="sec-title-script">Acompáñame</div>
+  <p class="padres-text">en este día tan especial junto a mis seres queridos</p>
+
+  <div style="margin:18px 0">
+    <div class="padres-text" style="margin-bottom:4px">Con el amor de mis hijos</div>
+    <div class="padre-nombre">Nombre & Nombre</div>
+  </div>
+
+  <div class="divider"><hr><span>🌸</span><hr></div>
+
+  <div style="margin:14px 0">
+    <div class="padres-text" style="margin-bottom:4px">y mis nietos</div>
+    <div class="padre-nombre" style="font-size:1.5rem">Nombre & Nombre</div>
+  </div>
+
+  <p style="font-size:.9rem;font-style:italic;color:var(--rose);margin-top:12px">
+    A festejar mis <strong style="font-style:normal">50 AÑOS</strong>
+  </p>
+</section>
+
+<!-- ══ CALENDAR ══ -->
+<section class="section calendar-section">
+  <div class="sec-label">El gran día</div>
+  <div class="cal-mes">Junio</div>
+
+  <div class="cal-grid">
+    <div class="cal-day-header">Lun</div>
+    <div class="cal-day-header">Mar</div>
+    <div class="cal-day-header">Mié</div>
+    <div class="cal-day-header">Jue</div>
+    <div class="cal-day-header">Vie</div>
+    <div class="cal-day-header">Sáb</div>
+    <div class="cal-day-header">Dom</div>
+    <!-- Junio 2025 empieza domingo -->
+    <div class="cal-day empty"></div>
+    <div class="cal-day empty"></div>
+    <div class="cal-day empty"></div>
+    <div class="cal-day empty"></div>
+    <div class="cal-day empty"></div>
+    <div class="cal-day empty"></div>
+    <div class="cal-day">1</div>
+    <div class="cal-day">2</div>
+    <div class="cal-day">3</div>
+    <div class="cal-day">4</div>
+    <div class="cal-day">5</div>
+    <div class="cal-day">6</div>
+    <div class="cal-day">7</div>
+    <div class="cal-day">8</div>
+    <div class="cal-day">9</div>
+    <div class="cal-day">10</div>
+    <div class="cal-day">11</div>
+    <div class="cal-day">12</div>
+    <div class="cal-day">13</div>
+    <div class="cal-day event">14</div>
+    <div class="cal-day">15</div>
+    <div class="cal-day">16</div>
+    <div class="cal-day">17</div>
+    <div class="cal-day">18</div>
+    <div class="cal-day">19</div>
+    <div class="cal-day">20</div>
+    <div class="cal-day">21</div>
+    <div class="cal-day">22</div>
+    <div class="cal-day">23</div>
+    <div class="cal-day">24</div>
+    <div class="cal-day">25</div>
+    <div class="cal-day">26</div>
+    <div class="cal-day">27</div>
+    <div class="cal-day">28</div>
+    <div class="cal-day">29</div>
+    <div class="cal-day">30</div>
+  </div>
+
+  <!-- COUNTDOWN -->
+  <div style="margin-top:24px">
+    <div class="cd-faltan">Faltan...</div>
+    <div class="cd-grid">
+      <div class="cd-block"><span class="cd-num" id="cd-d">--</span><span class="cd-unit">Días</span></div>
+      <div class="cd-block"><span class="cd-num" id="cd-h">--</span><span class="cd-unit">Horas</span></div>
+      <div class="cd-block"><span class="cd-num" id="cd-m">--</span><span class="cd-unit">Min</span></div>
+      <div class="cd-block"><span class="cd-num" id="cd-s">--</span><span class="cd-unit">Seg</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="floral-band">🌷 🌸 🌺 🌼 🌷</div>
+
+<!-- ══ EVENTO ══ -->
+<section class="section bg-white" style="padding:28px 0">
+  <div style="text-align:center;margin-bottom:18px">
+    <div class="sec-label">Celebración</div>
+    <div class="sec-title-script">La Fiesta</div>
+  </div>
+
+  <div class="event-card">
+    <span class="event-icon">🥂</span>
+    <div class="event-time">7:00 PM</div>
+    <div class="event-place">Salón Rosario</div>
+    <div class="event-address">Av. Las Flores 456 · La Molina · Lima</div>
+    <a class="event-btn" href="https://maps.google.com/?q=La+Molina+Lima" target="_blank">📍 Ver Ubicación</a>
+  </div>
+</section>
+
+<!-- ══ MAP ══ -->
+<div class="map-section">
+  <div class="map-frame">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d15605!2d-76.9372!3d-12.0781!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses!2spe!4v1"
+      allowfullscreen loading="lazy" title="Ubicación"></iframe>
+  </div>
+</div>
+
+<div class="floral-band">🌸 🌺 🌷 🌼 🌸</div>
+
+<!-- ══ ITINERARIO ══ -->
+<section class="section bg-pink" style="padding:28px 24px">
+  <div class="sec-label">Programa del día</div>
+  <div class="sec-title-script">Itinerario</div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot">🚪</div>
+      <div class="tl-content">
+        <div class="tl-time">6:30 PM</div>
+        <div class="tl-title">Recepción de invitados</div>
+        <div class="tl-sub">Bienvenida y cócteles</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">👑</div>
+      <div class="tl-content">
+        <div class="tl-time">7:00 PM</div>
+        <div class="tl-title">Entrada de la festejada</div>
+        <div class="tl-sub">¡El gran momento!</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🥂</div>
+      <div class="tl-content">
+        <div class="tl-time">7:30 PM</div>
+        <div class="tl-title">Brindis & Cena</div>
+        <div class="tl-sub">Palabras especiales y cena</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🎂</div>
+      <div class="tl-content">
+        <div class="tl-time">9:00 PM</div>
+        <div class="tl-title">Corte del pastel</div>
+        <div class="tl-sub">¡Hora del postre!</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">💃</div>
+      <div class="tl-content">
+        <div class="tl-time">9:30 PM</div>
+        <div class="tl-title">Baile & Fiesta</div>
+        <div class="tl-sub">¡A bailar toda la noche!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOTOS ══ -->
+<section class="section gallery-section">
+  <div style="text-align:center;margin-bottom:18px">
+    <div class="sec-label">Momentos especiales</div>
+    <div class="sec-title-script">Algunos recuerdos...</div>
+  </div>
+
+  <div class="gallery-col">
+    <div class="gphoto wide">
+      <div class="gph-placeholder"><div class="e">🌸</div><p>Foto principal de Zoila<br><small style="opacity:.6">Reemplaza con tu foto favorita</small></p></div>
+    </div>
+    <div class="gallery-row">
+      <div class="gphoto sq"><div class="gph-placeholder"><div class="e">🌺</div><p>Foto 2</p></div></div>
+      <div class="gphoto sq"><div class="gph-placeholder"><div class="e">🌷</div><p>Foto 3</p></div></div>
+    </div>
+    <div class="gallery-row">
+      <div class="gphoto sq"><div class="gph-placeholder"><div class="e">🌼</div><p>Foto 4</p></div></div>
+      <div class="gphoto sq"><div class="gph-placeholder"><div class="e">🦋</div><p>Foto 5</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="floral-band">🌺 🌸 🌷 🌼 🌺</div>
+
+<!-- ══ DRESSCODE ══ -->
+<section class="section dresscode-section">
+  <div class="sec-label">Vestimenta</div>
+  <div class="sec-title-script">Código de vestimenta</div>
+  <div class="dc-icons">👗🤵</div>
+  <div class="swatches-row">
+    <div class="sw" style="background:#e8547a"></div>
+    <div class="sw" style="background:#c2185b"></div>
+    <div class="sw" style="background:#f8bbd9"></div>
+    <div class="sw" style="background:#c9a84c"></div>
+    <div class="sw" style="background:#fff;border:2px solid #ddd"></div>
+  </div>
+  <p class="dc-note">
+    Con mucho cariño les pedimos vestir en tonos<br>
+    <strong style="font-style:normal;color:var(--fuchsia)">Rosado · Fucsia · Blush · Dorado · Blanco</strong><br>
+    <em>Semi formal — Elegante</em>
+  </p>
+</section>
+
+<!-- ══ REGALOS ══ -->
+<section class="section regalos-section">
+  <div class="sec-label">💝</div>
+  <div class="sec-title-script">Sugerencia de regalos</div>
+  <div class="regalo-box">
+    <p>Ahora mis sueños se materializan lejos de mi querida ciudad. Si deseas aponarme puedes hacerlo con una transferencia. ¡Gracias por cada detalle!</p>
+    <div class="regalo-bank" style="margin-top:14px">
+      🏦 Banco: <strong>Nombre del Banco</strong><br>
+      💳 Cuenta: <strong>1111-2222-333-4444</strong><br>
+      👤 Titular: <strong>Zoila [Apellido]</strong>
+    </div>
+  </div>
+</section>
+
+<div class="floral-band">🌸 🌺 🌷 🌼 🌸</div>
+
+<!-- ══ RSVP ══ -->
+<section class="section rsvp-section">
+  <div class="sec-label">📅 Por favor confirmar antes del 7 de Junio</div>
+  <div class="sec-title-script">Confirmar asistencia</div>
+  <p style="font-size:.88rem;font-style:italic;color:var(--text)">
+    Tu presencia hace esta noche inolvidable 🌸
+  </p>
+  <button class="rsvp-confirm-btn" onclick="toggleRSVP()">✅ Confirmar aquí</button>
+
+  <div class="rsvp-form" id="rsvpForm">
+    <div id="form-fields">
+      <div style="font-family:'Great Vibes',cursive;font-size:1.8rem;color:var(--fuchsia);text-align:center;margin-bottom:14px">¡Qué alegría! 🌸</div>
+      <div class="field">
+        <label>Tu nombre completo</label>
+        <input type="text" id="f-name" placeholder="Ej: María García">
+      </div>
+      <div class="field">
+        <label>Número de personas</label>
+        <select id="f-guests">
+          <option value="1">Solo yo</option>
+          <option value="2">2 personas</option>
+          <option value="3">3 personas</option>
+          <option value="4">4 personas o más</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Mensaje para Zoila 💌</label>
+        <input type="text" id="f-msg" placeholder="Ej: ¡Con mucho cariño!">
+      </div>
+      <button class="submit-btn" onclick="submitRSVP()">💌 Confirmar mi asistencia</button>
+    </div>
+    <div class="rsvp-success" id="rsvp-success">
+      <div class="big">🎉</div>
+      <h3 style="font-family:'Great Vibes',cursive;font-size:2rem;color:var(--fuchsia)">¡Confirmado!</h3>
+      <p style="font-style:italic;color:var(--text);margin-top:8px">Gracias <span id="conf-name"></span>.<br>¡Te esperamos con mucho amor! 🌸</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CIERRE ══ -->
+<section class="section cierre-section">
+  <div style="font-size:2rem;letter-spacing:4px;margin-bottom:16px">🌸🌺🌷🌸🌺</div>
+
+  <p class="cierre-msg">
+    Con mucho cariño, esta celebración es para que adolescentes y adultos puedan compartir y disfrutar juntos.<br><br>
+    Tu presencia y alegría hará que esta noche sea <strong>inolvidable.</strong>
+  </p>
+
+  <div class="te-esperamos">¡Te esperamos!</div>
+
+  <div class="cierre-photo">
+    <div class="photo-placeholder-hero">
+      <div class="emoji">🌸</div>
+      <p>Foto de cierre<br>de Zoila</p>
+    </div>
+  </div>
+
+  <div style="margin-top:20px">
+    <div class="cierre-nombre">Zoila</div>
+    <div style="font-size:1.5rem;letter-spacing:6px;margin-top:8px;opacity:.6">🌹🌹🌹</div>
+    <p style="font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;font-style:italic;color:var(--rose);opacity:.6;margin-top:8px">
+      Con amor · 50 años · 2025
+    </p>
+  </div>
+</section>
+
+<script>
+// ══ COUNTDOWN ══
+const EVENT = new Date('2025-06-14T19:00:00');
+function tick() {
+  const diff = EVENT - new Date();
+  if (diff <= 0) { ['d','h','m','s'].forEach(k => document.getElementById('cd-'+k).textContent='00'); return; }
+  document.getElementById('cd-d').textContent = String(Math.floor(diff/86400000)).padStart(2,'0');
+  document.getElementById('cd-h').textContent = String(Math.floor(diff%86400000/3600000)).padStart(2,'0');
+  document.getElementById('cd-m').textContent = String(Math.floor(diff%3600000/60000)).padStart(2,'0');
+  document.getElementById('cd-s').textContent = String(Math.floor(diff%60000/1000)).padStart(2,'0');
+}
+tick(); setInterval(tick, 1000);
+
+// ══ MUSIC ══
+let playing = false, prog = 0, progInt;
+const audio = document.getElementById('audio');
+function toggleMusic() {
+  playing = !playing;
+  const btn = document.getElementById('playBtn');
+  if (playing) {
+    btn.textContent = '⏸';
+    if (audio.src) { audio.play().catch(()=>{}); }
+    progInt = setInterval(() => {
+      prog = Math.min(prog + 0.3, 100);
+      document.getElementById('mfill').style.width = prog + '%';
+      if (prog >= 100) { prog = 0; }
+    }, 300);
+  } else {
+    btn.textContent = '▶';
+    audio.pause();
+    clearInterval(progInt);
+  }
+}
+
+// ══ RSVP ══
+function toggleRSVP() {
+  const f = document.getElementById('rsvpForm');
+  f.classList.toggle('open');
+  if (f.classList.contains('open')) f.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function submitRSVP() {
+  const name = document.getElementById('f-name').value.trim();
+  if (!name) { document.getElementById('f-name').focus(); return; }
+  document.getElementById('form-fields').style.display = 'none';
+  document.getElementById('conf-name').textContent = name;
+  document.getElementById('rsvp-success').style.display = 'block';
+}
+</script>
+</body>
+</html>
